@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+{% block title %}Lista de Registros 1{% endblock %}
+
+{% block body %}
+<div class="app-container">
+    <h1 class="app-title">Registros Almacenados - Página 1</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for c in contactos %}
+            <tr>
+                <td>{{ c.id }}</td>
+                <td>{{ c.nombre }}</td>
+                <td>{{ c.correo }}</td>
+                <td>{{ c.telefono }}</td>
+                <td>{{ c.createdAt|date('d/m/Y H:i') }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('formulario1') }}" class="btn-primary">Nuevo registro</a>
+</div>
+{% endblock %}
