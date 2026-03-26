@@ -19,7 +19,7 @@ class ContactoType extends AbstractType
             ->add('nombre', TextType::class, ['label' => 'Nombre'])
             ->add('correo', EmailType::class, ['label' => 'Correo'])
             ->add('telefono', TelType::class, ['label' => 'Teléfono'])
-            ->add('submit', SubmitType::class, ['label' => 'Guardar Registro'])
+           
         ;
     }
 

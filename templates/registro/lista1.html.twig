@@ -5,28 +5,40 @@
 <div class="app-container">
     <h1 class="app-title">Registros Almacenados - Página 1</h1>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Correo</th>
-                <th>Teléfono</th>
-                <th>Fecha</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for c in contactos %}
-            <tr>
-                <td>{{ c.id }}</td>
-                <td>{{ c.nombre }}</td>
-                <td>{{ c.correo }}</td>
-                <td>{{ c.telefono }}</td>
-                <td>{{ c.createdAt|date('d/m/Y H:i') }}</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+    {% if contactos|length == 0 %}
+        <p style="text-align: center; color: #888; margin: 20px 0;">No hay contactos registrados</p>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Teléfono</th>
+                    <th>Fecha</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for c in contactos %}
+                <tr>
+                    <td>{{ c.id }}</td>
+                    <td>{{ c.nombre }}</td>
+                    <td>{{ c.correo }}</td>
+                    <td>{{ c.telefono }}</td>
+                    <td>{{ c.createdAt|date('d/m/Y H:i') }}</td>
+                    <td style="display: flex; gap: 8px; justify-content: center;">
+                        <a href="{{ path('editar_contacto', { id: c.id }) }}" class="btn-edit">Editar</a>
+                        <form method="POST" action="{{ path('eliminar_contacto', { id: c.id }) }}" style="display: inline;" onsubmit="return confirm('¿Estás seguro de que deseas eliminar este contacto?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ c.id) }}">
+                            <button type="submit" class="btn-delete">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
 
     <a href="{{ path('formulario1') }}" class="btn-primary">Nuevo registro</a>
 </div>
